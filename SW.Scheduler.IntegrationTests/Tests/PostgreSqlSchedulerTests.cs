@@ -50,6 +50,7 @@ public class PostgreSqlSchedulerTests : SchedulerTestBase, IClassFixture<Postgre
                     schema:           schema,
                     assemblies:       typeof(PostgreSqlSchedulerTests).Assembly);
 
+                services.AddScoped<SW.PrimitiveTypes.RequestContext>();
                 services.AddSchedulerMonitoring<PgSqlTestDbContext>();
             })
             .Build();

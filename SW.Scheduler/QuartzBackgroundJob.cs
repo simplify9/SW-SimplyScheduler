@@ -61,6 +61,7 @@ internal static class QuartzJobExecutor
         var requestContext = scope.ServiceProvider.GetService<RequestContext>();
         var identity = new GenericIdentity(schedulerOptions.SystemUserIdentifier);
         identity.AddClaim(new Claim(ClaimTypes.NameIdentifier, schedulerOptions.SystemUserIdentifier));
+        identity.AddClaim(new Claim(ScheduledJobClaimTypes.JobName, jobDefinition.Name));
         var principal = new ClaimsPrincipal(identity);
         requestContext?.Set(principal, null, Guid.NewGuid().ToString("N"));
         
