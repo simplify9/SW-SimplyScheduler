@@ -48,6 +48,7 @@ public class SqlServerSchedulerTests : SchedulerTestBase, IClassFixture<SqlServe
                     configure:        o => o.Schema = schema,
                     assemblies:       typeof(SqlServerSchedulerTests).Assembly);
 
+                services.AddScoped<SW.PrimitiveTypes.RequestContext>();
                 services.AddSchedulerMonitoring<SqlServerTestDbContext>();
             })
             .Build();

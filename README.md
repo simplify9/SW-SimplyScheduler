@@ -322,7 +322,7 @@ Passed to `AddScheduler(options => ...)` or any provider's `configureOptions` pa
 
 | Option | Default | Description |
 |---|---|---|
-| `SystemUserIdentifier` | `"scheduled-job"` | Identity name set on `RequestContext` during execution |
+| `SystemUserIdentifier` | `"scheduled-job"` | Identity name set on `RequestContext` during execution. The same identity carries the job's class name in the `ScheduledJobClaimTypes.JobName` claim, so whatever the job writes can say which job wrote it |
 | `RetentionDays` | `30` | Days to keep `JobExecution` rows before the cleanup job deletes them |
 | `CleanupCronExpression` | `"0 0 2 * * ?"` | When the cleanup job runs (daily at 2 AM by default) |
 | `EnableArchive` | `false` | Upload execution JSON to `ICloudFilesService` after each run |

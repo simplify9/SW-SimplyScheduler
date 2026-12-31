@@ -42,6 +42,7 @@ public class MySqlSchedulerTests : SchedulerTestBase, IClassFixture<MySqlFixture
                     connectionString: connStr,
                     assemblies:       typeof(MySqlSchedulerTests).Assembly);
 
+                services.AddScoped<SW.PrimitiveTypes.RequestContext>();
                 services.AddSchedulerMonitoring<MySqlTestDbContext>();
             })
             .Build();

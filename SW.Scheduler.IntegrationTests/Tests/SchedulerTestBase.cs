@@ -74,6 +74,23 @@ public abstract class SchedulerTestBase
         Assert.True(TestJobSink.CountFor(nameof(SimpleTestJob)) >= 1);
     }
 
+    [Fact]
+    public async Task Job_RunsUnderAnIdentityNamingTheJob()
+    {
+        await using var host = await CreateHostAsync();
+        IdentityTestJob.Seen.Clear();
+        using var scope = host.Services.CreateScope();
+        var repo = scope.ServiceProvider.GetRequiredService<IScheduleRepository>();
+
+        await repo.ScheduleOnce<IdentityTestJob, JobParam>(new JobParam(1, "identity"));
+
+        await TestWaiter.WaitUntilAsync(() => !IdentityTestJob.Seen.IsEmpty, timeoutSeconds: 10,
+            "IdentityTestJob to fire");
+        Assert.True(IdentityTestJob.Seen.TryPeek(out var seen));
+        Assert.Equal("scheduled-job", seen.User);
+        Assert.Equal(nameof(IdentityTestJob), seen.Job);
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
     // 2. ScheduleOnce fires immediately with correct params
     // ─────────────────────────────────────────────────────────────────────────
